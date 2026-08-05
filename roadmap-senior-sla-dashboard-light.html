@@ -1,3 +1,11 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roadmap Senior — Dashboard SLA</title>
+</head>
+<body style="margin:0;">
 <!-- Senior Backend Readiness — SLA Dashboard (light) -->
 <style>
   :root{
@@ -14,7 +22,7 @@
   * { box-sizing: border-box; }
   #srd-root { background: var(--bg); color: var(--text); font-family: var(--sans); padding: 26px 18px 56px; border-radius: 12px; }
   .srd-wrap { max-width: 880px; margin: 0 auto; }
-
+ 
   .srd-topline { display:flex; align-items:flex-start; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
   .srd-eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: var(--accent-strong); text-transform: uppercase; margin: 0 0 6px; }
   .srd-title { font-family: var(--mono); font-size: 20px; font-weight: 600; margin: 0; }
@@ -26,13 +34,13 @@
   .srd-save-dot { width:6px; height:6px; border-radius:50%; background: var(--ok); }
   .srd-save-dot.saving { background: var(--warn); }
   .srd-save-dot.error { background: var(--danger); }
-
+ 
   .srd-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
   .srd-stat { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 13px 14px; }
   .srd-stat-label { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
   .srd-stat-value { font-family: var(--mono); font-size: 22px; font-weight: 700; }
   .srd-stat-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
-
+ 
   .srd-slo { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; display: flex; align-items: center; gap: 20px; margin-bottom: 12px; }
   .srd-gauge-wrap { position: relative; width: 110px; height: 62px; flex-shrink: 0; }
   .srd-gauge-label { position: absolute; bottom: 0; left: 0; right: 0; text-align: center; font-family: var(--mono); font-size: 20px; font-weight: 700; }
@@ -41,7 +49,7 @@
   .srd-slo-status { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 20px; letter-spacing: .04em; }
   .srd-dot { width: 7px; height: 7px; border-radius: 50%; }
   .srd-slo-sub { font-size: 12px; color: var(--muted); margin-top: 7px; }
-
+ 
   .srd-panel { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 12px; }
   .srd-panel-head { display:flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
   .srd-panel-title { font-family: var(--mono); font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
@@ -50,7 +58,7 @@
   .srd-legend-swatch { width:9px; height:9px; border-radius:2px; }
   .srd-chart-box { position: relative; height: 190px; }
   .srd-bar-chart-box { position: relative; height: 230px; }
-
+ 
   .srd-phase { position: relative; padding-left: 30px; margin-bottom: 6px; }
   .srd-phase::before { content: ''; position: absolute; left: 9px; top: 30px; bottom: -6px; width: 1px; background: var(--border); }
   .srd-phase:last-child::before { display: none; }
@@ -82,17 +90,17 @@
   .srd-questions-label { font-family: var(--mono); font-size: 9.5px; color: var(--warn); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 5px; }
   .srd-questions ul { margin: 0; padding-left: 16px; }
   .srd-questions li { font-size: 12px; color: var(--muted); line-height: 1.6; }
-
+ 
   .srd-footer { text-align: center; font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
   .srd-reset { background: var(--panel); border: 1px solid var(--border); color: var(--muted); font-family: var(--mono); font-size: 11px; padding: 5px 11px; border-radius: 6px; cursor: pointer; margin-top: 10px; }
   .srd-reset:hover { border-color: var(--danger); color: var(--danger); }
-
+ 
   @media (max-width: 560px) {
     .srd-stats { grid-template-columns: 1fr 1fr; }
     .srd-topline { flex-direction: column; }
   }
 </style>
-
+ 
 <div id="srd-root">
   <div class="srd-wrap">
     <div class="srd-topline">
@@ -102,7 +110,7 @@
       </div>
       <div class="srd-save-status" id="srd-save-status"><span class="srd-save-dot" id="srd-save-dot"></span><span id="srd-save-text">carregando…</span></div>
     </div>
-
+ 
     <div class="srd-stats">
       <div class="srd-stat">
         <div class="srd-stat-label">Readiness</div>
@@ -120,7 +128,7 @@
         <div class="srd-stat-sub" id="stat-remaining-sub">até 04/10/2026</div>
       </div>
     </div>
-
+ 
     <div class="srd-slo">
       <div class="srd-gauge-wrap">
         <svg viewBox="0 0 120 68" width="110" height="62">
@@ -138,7 +146,7 @@
         <div class="srd-slo-sub" id="srd-slo-sub">0 de 0 itens concluídos · meta: 100% até 04/10/2026</div>
       </div>
     </div>
-
+ 
     <div class="srd-panel">
       <div class="srd-panel-head">
         <span class="srd-panel-title">Burndown — real vs ideal</span>
@@ -149,22 +157,42 @@
       </div>
       <div class="srd-chart-box"><canvas id="srd-burndown"></canvas></div>
     </div>
-
+ 
     <div class="srd-panel">
       <div class="srd-panel-head"><span class="srd-panel-title">Progresso por fase</span></div>
       <div class="srd-bar-chart-box"><canvas id="srd-barchart"></canvas></div>
     </div>
-
+ 
     <div id="srd-phases"></div>
-
+ 
     <div class="srd-footer">
       progresso salvo automaticamente na sua conta — persiste entre sessões e ao atualizar a página
       <br/><button class="srd-reset" id="srd-reset-btn">zerar progresso</button>
     </div>
   </div>
 </div>
-
+ 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<script>
+  // Fora do ambiente de artifacts do Claude, window.storage não existe.
+  // Este shim reproduz a mesma interface usando localStorage do navegador,
+  // então o progresso fica salvo no dispositivo de quem acessa o site.
+  window.storage = window.storage || {
+    async get(key, shared){
+      try{
+        const raw = localStorage.getItem(key);
+        if(raw === null) return null;
+        return { key, value: raw, shared: !!shared };
+      }catch(e){ return null; }
+    },
+    async set(key, value, shared){
+      try{
+        localStorage.setItem(key, value);
+        return { key, value, shared: !!shared };
+      }catch(e){ return null; }
+    }
+  };
+</script>
 <script>
 (function(){
   const DATA = [
@@ -208,21 +236,21 @@
       groups: [ { name:'Respostas treinadas', items:['Tell me about yourself','Tell me about your current role','Tell me about a challenge','Tell me about a production incident'] } ],
       questions:[] }
   ];
-
+ 
   const START_DATE = new Date('2026-08-05T00:00:00');
   const TARGET_DAYS = 60;
   const CHECK_KEY = 'roadmap-senior-checklist';
   const HISTORY_KEY = 'roadmap-senior-history';
-
+ 
   let state = {};
   let history = [];
   let openPhase = null;
   let burndownChart = null, barChart = null;
-
+ 
   const CHECK_SVG = '<svg viewBox="0 0 10 10"><path d="M1 5.2 L4 8 L9 2" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const CHEVRON_SVG = '<svg width="16" height="16" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const CHECKMARK_MARKER = '<svg viewBox="0 0 10 10"><path d="M1 5.2 L4 8 L9 2" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-
+ 
   function allItemIds(){
     const out = [];
     DATA.forEach(p => p.groups.forEach(g => g.items.forEach(it => out.push(p.id+'::'+g.name+'::'+it))));
@@ -231,14 +259,14 @@
   const ITEM_IDS = allItemIds();
   function fmtDate(d){ return d.toISOString().slice(0,10); }
   function fmtShort(iso){ return iso.slice(8,10)+'/'+iso.slice(5,7); }
-
+ 
   function setSaveStatus(mode){
     const dot = document.getElementById('srd-save-dot');
     const txt = document.getElementById('srd-save-text');
     dot.className = 'srd-save-dot' + (mode==='saving' ? ' saving' : mode==='error' ? ' error' : '');
     txt.textContent = mode==='saving' ? 'salvando…' : mode==='error' ? 'erro ao salvar' : 'salvo';
   }
-
+ 
   async function loadAll(){
     try{
       const r = await window.storage.get(CHECK_KEY,false);
@@ -251,7 +279,7 @@
     setSaveStatus('saved');
     render();
   }
-
+ 
   async function saveAll(){
     setSaveStatus('saving');
     let ok = true;
@@ -259,7 +287,7 @@
       const res = await window.storage.set(CHECK_KEY, JSON.stringify(state), false);
       if(!res) ok = false;
     }catch(e){ ok = false; }
-
+ 
     const today = fmtDate(new Date());
     const pct = progress().pct;
     const idx = history.findIndex(h => h.date === today);
@@ -269,10 +297,10 @@
       const res2 = await window.storage.set(HISTORY_KEY, JSON.stringify(history), false);
       if(!res2) ok = false;
     }catch(e){ ok = false; }
-
+ 
     setSaveStatus(ok ? 'saved' : 'error');
   }
-
+ 
   function progress(){
     const total = ITEM_IDS.length;
     const done = ITEM_IDS.filter(id => state[id]).length;
@@ -284,25 +312,25 @@
     const done = ids.filter(id => state[id]).length;
     return { total: ids.length, done };
   }
-
+ 
   function updateStatsAndGauge(){
     const { total, done, pct } = progress();
     document.getElementById('stat-pct').textContent = pct + '%';
     document.getElementById('stat-pct-sub').textContent = done + ' / ' + total + ' itens';
-
+ 
     const now = new Date();
     const dayN = Math.max(0, Math.round((now - START_DATE)/(1000*60*60*24)));
     document.getElementById('stat-day').textContent = 'D+' + dayN;
     const remaining = TARGET_DAYS - dayN;
     document.getElementById('stat-remaining').textContent = (remaining >= 0 ? remaining : 0) + 'd';
     document.getElementById('stat-remaining-sub').textContent = remaining >= 0 ? 'restantes até a meta' : 'meta ultrapassada';
-
+ 
     const circumference = 163;
     const offset = circumference - (circumference * pct / 100);
     document.getElementById('srd-gauge-fill').style.strokeDashoffset = offset;
     document.getElementById('srd-gauge-pct').textContent = pct + '%';
     document.getElementById('srd-slo-sub').textContent = done + ' de ' + total + ' itens concluídos · meta: 100% até 04/10/2026';
-
+ 
     const badge = document.getElementById('srd-status-badge');
     const dot = document.getElementById('srd-status-dot');
     const txt = document.getElementById('srd-status-text');
@@ -315,7 +343,7 @@
     txt.textContent = label;
     document.getElementById('srd-gauge-fill').setAttribute('stroke', color);
   }
-
+ 
   function buildBurndownData(){
     const hist = [...history].sort((a,b)=>a.date.localeCompare(b.date));
     const today = fmtDate(new Date());
@@ -337,7 +365,7 @@
     });
     return { labels, idealData, actualData };
   }
-
+ 
   function renderCharts(){
     if(typeof Chart === 'undefined') return;
     const { labels, idealData, actualData } = buildBurndownData();
@@ -356,7 +384,7 @@
       ]},
       options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } }, scales: commonScales }
     });
-
+ 
     const bar = document.getElementById('srd-barchart').getContext('2d');
     const phasePcts = DATA.map(p => { const { total, done } = phaseProgress(p); return total ? Math.round(done/total*100) : 0; });
     const barColors = phasePcts.map(v => v >= 90 ? '#16a34a' : v >= 40 ? '#0f9e8e' : v > 0 ? '#d97706' : '#e2e8f0');
@@ -374,7 +402,7 @@
       }
     });
   }
-
+ 
   function render(){
     const container = document.getElementById('srd-phases');
     container.innerHTML = '';
@@ -422,14 +450,14 @@
     document.querySelectorAll('.srd-phase-body.open').forEach(el => { el.style.maxHeight = el.scrollHeight + 'px'; });
     updateStatsAndGauge();
   }
-
+ 
   document.getElementById('srd-reset-btn').addEventListener('click', async () => {
     state = {}; history = []; openPhase = null;
     await saveAll();
     render();
     renderCharts();
   });
-
+ 
   loadAll().then(() => {
     let tries = 0;
     const tryRender = () => {
@@ -441,3 +469,5 @@
   });
 })();
 </script>
+</body>
+</html>
